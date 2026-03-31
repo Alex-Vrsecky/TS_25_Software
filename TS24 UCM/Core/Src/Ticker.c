@@ -7,7 +7,12 @@
 
 #include "Ticker.h"
 
-TickerInfo_t Ticker = {-1, 0, 0, NULL};
+TickerInfo_t Ticker = {
+    .tickers = 0,
+    .counter = {0},
+    .intervals = {0},
+    .callbackFunctions = {NULL}
+};
 
 void TickerAttach(TickerInfo_t* Ticker, fpointer FunctionCallback, uint32_t interval)
 {

@@ -71,7 +71,7 @@ uint32_t ADS122C04_ReadData()
 
 	ADS122C04_I2C_Write(&DataBuffer, address, 1);
 
-	ADS122C04_I2C_Read(&Response, address, 3);
+	ADS122C04_I2C_Read(Response, address, 3);
 
 	return (Response[0] << 16) + (Response[1] << 8) + (Response[2] << 0);
 }

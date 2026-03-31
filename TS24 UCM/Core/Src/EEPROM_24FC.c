@@ -47,16 +47,21 @@ void EEPROM_24FC_ByteWrite(uint16_t WordAddress, uint8_t Data)
 	while(!EEPROM_24FC_Poll()); //Wait until EEPROM has finished writing.
 }
 
-void EEPROM_24FC_PageWrite(uint16_t WordAddress, uint8_t* Data[], uint8_t Length)
+void EEPROM_24FC_PageWrite(uint16_t WordAddress, uint8_t *Data, uint8_t Length)
 {
-	uint8_t Address = (0xA0);  //Control Code
-	Address += (WordAddress/256);  //Block select
+    uint8_t Address = (0xA0);           // Control Code
+    Address += (WordAddress / 256);     // Block select
 
-	//DataBuffer[0] = (WordAddress % 256);
+    // Build transmit buffer: [word address byte, data bytes...]
+    uint8_t TxBuffer[Length + 1];
+    TxBuffer[0] = (WordAddress % 256);  // Word address within block
+    for (uint8_t i = 0; i < Length; i++) {
+        TxBuffer[i + 1] = Data[i];
+    }
 
-	EEPROM_24FC_I2C_Write(&Data, Address, (Length + 1));
+    EEPROM_24FC_I2C_Write(TxBuffer, Address, (Length + 1));
 
-	while(!EEPROM_24FC_Poll()); //Wait until EEPROM has finished writing.
+    while (!EEPROM_24FC_Poll()); // Wait until EEPROM has finished writing.
 }
 
 uint8_t EEPROM_24FC_ByteRead(uint16_t WordAddress)
