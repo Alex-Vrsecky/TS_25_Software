@@ -1,0 +1,56 @@
+# Scratch / temp
+mx.scratch
+
+# Build output
+build/
+*.elf
+*.bin
+*.hex
+*.map
+*.lst
+
+# STM32CubeMX generated drivers (reproducible from .ioc file)
+Drivers/
+
+# CubeMX project files
+*.ioc
+
+# Toolchain / IDE config
+gcc-arm-none-eabi.cmake
+starm-clang.cmake
+cmake/stm32cubemx/
+CMakePresets.json
+
+# clangd
+.clangd
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+*.ninja
+.ninja_deps
+.ninja_log
+
+# STM32CubeIDE
+.settings/
+.cproject
+.project
+Debug/
+Release/
+
+# VS Code
+.vscode/
+
+# Compiler output
+*.o
+*.obj
+*.d
+*.su
+*.stackdump
+
+# Backup files
+*.orig
+*.bak
+*~
